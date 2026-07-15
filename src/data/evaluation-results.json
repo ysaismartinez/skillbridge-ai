@@ -1,0 +1,17 @@
+{
+  "status": "demonstration",
+  "sampleSize": 4,
+  "metrics": [
+    { "name": "Gap Accuracy", "base": 45, "fineTuned": 88, "unit": "%", "passing": 75 },
+    { "name": "Format Compliance", "base": 30, "fineTuned": 92, "unit": "%", "passing": 80 },
+    { "name": "Constraint Compliance", "base": 25, "fineTuned": 85, "unit": "%", "passing": 75 },
+    { "name": "Recommendation Diversity", "base": 40, "fineTuned": 80, "unit": "%", "passing": 70 }
+  ],
+  "examples": [
+    { "id": "ex-01", "profile": "Data Science / low stats", "expectedGap": "Statistics", "predictedGap": "Statistics", "formatOk": true, "constraintOk": true },
+    { "id": "ex-02", "profile": "AI / low math", "expectedGap": "Mathematics", "predictedGap": "Mathematics", "formatOk": true, "constraintOk": true },
+    { "id": "ex-03", "profile": "Cybersecurity / low python", "expectedGap": "Python", "predictedGap": "Python", "formatOk": true, "constraintOk": false },
+    { "id": "ex-04", "profile": "Business Analytics / low SQL", "expectedGap": "SQL", "predictedGap": "Data Visualization", "formatOk": true, "constraintOk": true }
+  ],
+  "note": "Demonstration values only. Run scripts/evaluate_model.py after training to replace them with measured results."
+}
