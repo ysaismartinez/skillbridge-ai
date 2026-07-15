@@ -72,15 +72,15 @@ Without this variable, the frontend automatically uses its labeled Demo Mode.
 Python 3.11 is recommended.
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
 ## 3. Generate the training dataset
 
 ```bash
-python scripts/create_dataset.py --count 300 --seed 42
+python3 scripts/create_dataset.py --count 300 --seed 42
 ```
 
 This writes `data/raw/skillbridge_sft.jsonl`. The generated examples are deterministic for a fixed seed and contain no personal data.
@@ -90,7 +90,7 @@ This writes `data/raw/skillbridge_sft.jsonl`. The generated examples are determi
 A GPU-backed Google Colab runtime is the easiest option, although `flan-t5-small` can train on CPU slowly.
 
 ```bash
-python scripts/train_model.py \
+python3 scripts/train_model.py \
   --data data/raw/skillbridge_sft.jsonl \
   --base-model google/flan-t5-small \
   --output-dir models/skillbridge-flan-t5-small \
@@ -136,7 +136,7 @@ Example request:
 ## 6. Evaluate before and after fine-tuning
 
 ```bash
-python scripts/evaluate_model.py \
+python3 scripts/evaluate_model.py \
   --base-model google/flan-t5-small \
   --fine-tuned-model models/skillbridge-flan-t5-small \
   --limit 30
